@@ -1,0 +1,115 @@
+:root {
+    --primary: #ff4d6d;
+    --secondary: #ffb3c1;
+    --accent: #590d22;
+    --bg: #fff0f3;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.header { text-align: center; margin-bottom: 20px; }
+
+#share-url {
+    width: 100%;
+    max-width: 300px;
+    padding: 8px;
+    border: 1px dashed var(--primary);
+    border-radius: 5px;
+    text-align: center;
+    color: var(--primary);
+    background: white;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 5px;
+    width: 90vw;
+    max-width: 400px;
+    aspect-ratio: 1/1;
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.cell {
+    border: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    color: #ccc;
+    border-radius: 5px;
+}
+
+.cell.special { background: #fff5f6; color: var(--primary); }
+
+.player {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    position: absolute;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#p1 { background: var(--primary); }
+#p2 { background: #3a86ff; }
+
+.controls {
+    margin-top: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}
+
+.dice-icon { font-size: 4rem; margin-bottom: 10px; }
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:disabled { background: #ccc; cursor: not-allowed; }
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 300px;
+    text-align: center;
+}
