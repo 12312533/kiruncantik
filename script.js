@@ -132,4 +132,10 @@ window.closeModal = function() {
     document.getElementById('modal').style.display = 'none';
 };
 
+
 initBoard();
+// Tambahkan ini di paling bawah script.js kamu untuk darurat
+window.resetGame = function() {
+    roomRef.set({ p1_pos: 1, p2_pos: 1, turn: 0, lastRoll: '🎲', p2_joined: true });
+    location.reload(); // Refresh halaman
+};
